@@ -1,0 +1,107 @@
+---
+title: Core Features of Bole Chen
+description: Explore the essential capabilities that make Bole Chen a unique fusion of timeless wisdom and cutting-edge technology.
+---
+
+## Overview
+
+Bole Chen blends ancient Buddhist scriptures with modern AI to deliver serene, insightful experiences. You access modern translations, immersive Zen readings, AI counseling, and personalized daily guidance. These features help you calm your mind and apply thousand-year-old wisdom to contemporary life.
+
+<Columns cols={2}>
+  <Card title="Modern Translations" icon="book-open" href="#modern-translations">
+    Read ancient texts in clear, contemporary language powered by AI.
+  </Card>
+  <Card title="Immersive Zen Reading" icon="zap" href="#immersive-reading">
+    Experience scriptures with ambient sounds and guided visualizations.
+  </Card>
+  <Card title="AI Buddhist Counseling" icon="shield" href="#ai-counseling">
+    Get instant, wisdom-based advice for life's challenges.
+  </Card>
+  <Card title="Personalized Guidance" icon="trending-up" href="#personalized-guidance">
+    Receive tailored recommendations for your daily practice.
+  </Card>
+</Columns>
+
+## Modern Translations
+
+Access AI-enhanced translations of classics like the Heart Sutra and Diamond Sutra. The platform processes original Pali and Sanskrit texts to provide readable English versions while preserving deeper meanings.
+
+<Tabs>
+  <Tab title="Heart Sutra" icon="book">
+    Form is emptiness, emptiness is form. AI highlights key phrases for meditation.
+  </Tab>
+  <Tab title="Diamond Sutra" icon="gem">
+    All conditioned phenomena are like dreams. Explore verse-by-verse breakdowns.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Toggle between original text and translation using the side panel for deeper study.
+</Callout>
+
+## Immersive Zen Reading Experiences
+
+Immerse yourself in scripture reading with customizable audio, soft lighting themes in `{#cb8b3d}` (brand gold), and slow-scroll interfaces that promote mindfulness.
+
+<Steps>
+  <Step title="Select Scripture" icon="search">
+    Browse the library and choose a text.
+  </Step>
+  <Step title="Customize Experience" icon="settings">
+    Add temple bells, rain sounds, or guided breathing.
+  </Step>
+  <Step title="Begin Reading" icon="play">
+    Enter Zen mode—your session adapts to your pace.
+  </Step>
+</Steps>
+
+## AI-Powered Buddhist Counseling
+
+Chat with an AI monk trained on vast sutra collections. Pose questions like "How do I handle stress?" and receive responses rooted in Buddhist principles.
+
+```mermaid
+sequenceDiagram
+    You->>AI Monk: Share your concern
+    AI Monk->>Scriptures: Analyze wisdom
+    Scriptures->>AI Monk: Relevant teachings
+    AI Monk->>You: Personalized advice
+```
+
+<Expandable title="Example Interaction" default-open="true">
+  **You:** I'm overwhelmed at work.  
+  **AI:** Like a wave on the ocean, stress arises and passes. Practice mindfulness: Observe thoughts without attachment, as taught in the Satipatthana Sutta.
+</Expandable>
+
+## Personalized Guidance for Daily Life
+
+The platform tracks your sessions and suggests practices. Receive morning mantras or evening reflections based on your progress.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+// Fetch daily guidance via API
+const response = await fetch('https://api.bolechen.com/guidance', {
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' }
+});
+const guidance = await response.json();
+console.log(guidance.mantra); // "Be present in this moment."
+```
+```python
+import requests
+response = requests.get(
+    'https://api.bolechen.com/guidance',
+    headers={'Authorization': 'Bearer YOUR_API_KEY'}
+)
+guidance = response.json()
+print(guidance['mantra'])  # "Be present in this moment."
+```
+</CodeGroup>
+
+<ParamField path="user_id" param-type="string" required="true">
+  Your unique user identifier.
+</ParamField>
+
+<Callout kind="success">
+  Integrate these APIs into your apps for seamless daily wisdom.
+</Callout>
+
+These core features empower you to integrate Buddhist wisdom effortlessly into modern routines, fostering awareness and tranquility.

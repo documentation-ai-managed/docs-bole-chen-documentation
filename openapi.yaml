@@ -1,0 +1,185 @@
+openapi: '3.0.0'
+info:
+  version: 1.0.0
+  title: Bole Chen Documentation
+  license:
+    name: MIT
+servers:
+  - url: https://api.bolechen.com/v1
+paths:
+  /scriptures:
+    get:
+      summary: List scriptures
+      operationId: listScriptures
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: An paged array of scriptures
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scriptures'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create scripture
+      operationId: createScripture
+      responses:
+        201:
+          description: Null response
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /scriptures/{scriptureId}:
+    get:
+      summary: Get scripture
+      operationId: getScriptureById
+      parameters:
+        - name: scriptureId
+          in: path
+          required: true
+          description: The id of the scripture to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Scriptures'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /counselings:
+    get:
+      summary: List counselings
+      operationId: listCounselings
+      parameters:
+        - name: limit
+          in: query
+          description: How many items to return at one time (max 100)
+          required: false
+          schema:
+            type: integer
+            format: int32
+      responses:
+        200:
+          description: An paged array of counselings
+          headers:
+            x-next:
+              description: A link to the next page of responses
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Counselings'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      summary: Create counseling
+      operationId: createCounseling
+      responses:
+        201:
+          description: Null response
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /counselings/{counselingId}:
+    get:
+      summary: Get counseling
+      operationId: getCounselingById
+      parameters:
+        - name: counselingId
+          in: path
+          required: true
+          description: The id of the counseling session to retrieve
+          schema:
+            type: string
+      responses:
+        200:
+          description: Expected response to a valid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Counselings'
+        default:
+          description: unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  schemas:
+    Scripture:
+      required:
+        - id
+        - title
+      properties:
+        id:
+          type: integer
+          format: int64
+        title:
+          type: string
+        content:
+          type: string
+    Scriptures:
+      type: array
+      items:
+        $ref: '#/components/schemas/Scripture'
+    Counseling:
+      required:
+        - id
+        - topic
+      properties:
+        id:
+          type: integer
+          format: int64
+        topic:
+          type: string
+        guidance:
+          type: string
+    Counselings:
+      type: array
+      items:
+        $ref: '#/components/schemas/Counseling'
+    Error:
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string

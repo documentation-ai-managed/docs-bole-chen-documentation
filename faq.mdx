@@ -1,0 +1,173 @@
+---
+title: Frequently Asked Questions
+description: Common queries about using Bole Chen, from technical setup to understanding AI integrations.
+---
+
+## Overview
+
+Bole Chen combines ancient Buddhist scriptures with AI to provide modern translations, immersive reading, and counseling. You encounter common questions about accounts, privacy, AI reliability, accessibility, and issues. This page addresses them directly.
+
+<Columns cols={2}>
+  <Card title="Account & Privacy" icon="shield" href="#account-privacy">
+    Manage your data securely and understand our policies.
+  </Card>
+  <Card title="AI Features" icon="bot" href="#ai-accuracy">
+    Learn about accuracy, limitations, and best practices.
+  </Card>
+  <Card title="Accessibility" icon="accessibility" href="#accessibility">
+    Access the platform across devices.
+  </Card>
+  <Card title="Troubleshooting" icon="tool" href="#troubleshooting">
+    Fix common problems quickly.
+  </Card>
+</Columns>
+
+## Account and Privacy
+
+<ExpandableGroup>
+
+<Expandable title="How do I create an account?" default-open="true">
+
+Follow these steps to sign up:
+
+<Steps>
+  <Step title="Visit Bole Chen" icon="globe">
+    Go to `https://bolechen.com` and click **Sign Up**.
+  </Step>
+  <Step title="Enter Details" icon="user">
+    Provide your email and create a strong password.
+  </Step>
+  <Step title="Verify Email" icon="mail">
+    Check your inbox for a verification link and click it.
+  </Step>
+</Steps>
+
+</Expandable>
+
+<Expandable title="What privacy measures protect my data?">
+
+Bole Chen prioritizes your privacy. We do not store counseling session transcripts without consent. All data uses end-to-end encryption.
+
+<Callout kind="info">
+  Review our full <a href="/privacy-policy">Privacy Policy</a> for details on data handling.
+</Callout>
+
+Here's a simple data flow:
+
+```mermaid
+graph LR
+    A[User Input] --> B[Encryption]
+    B --> C[AI Processing]
+    C --> D[Response]
+    D --> A
+    E[Storage?] -.->|Opt-in only| F[Secure Vault]
+```
+
+</Expandable>
+
+<Expandable title="Can I delete my account?">
+
+Yes, navigate to **Account Settings > Delete Account**. Confirm via email. Data removal completes within 30 days.
+
+</Expandable>
+
+</ExpandableGroup>
+
+## AI Accuracy and Limitations
+
+<ExpandableGroup>
+
+<Expandable title="How accurate is the AI counseling?">
+
+AI draws from authentic Buddhist scriptures like the Diamond Sutra and Heart Sutra. Modern translations achieve over 95% fidelity to source texts, but interpretations vary by tradition.
+
+<Callout kind="tip">
+  For personalized advice, consult a qualified teacher. AI supplements, not replaces, wisdom.
+</Callout>
+
+</Expandable>
+
+<Expandable title="What are the AI limitations?">
+
+AI excels at scripture recitation and basic guidance but cannot provide medical or legal advice. It avoids controversial topics and focuses on mindfulness.
+
+</Expandable>
+
+</ExpandableGroup>
+
+## Platform Accessibility
+
+Access Bole Chen seamlessly across platforms.
+
+<Tabs>
+  <Tab title="Web" icon="globe">
+    Use any modern browser. Optimized for desktop and mobile with responsive design.
+    
+    <Image
+      src="https://example.com/bolechen-web-screenshot.png"
+      alt="Bole Chen web interface showing scripture reader"
+      width="800"
+      height="500"
+    />
+  </Tab>
+  <Tab title="Mobile App" icon="smartphone">
+    Download from App Store or Google Play. Features offline scripture access.
+  </Tab>
+  <Tab title="API Integration" icon="code">
+    Embed in your app:
+    
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      const bolechen = new BoleChen({ apiKey: 'YOUR_API_KEY' });
+      const response = await bolechen.counsel('How to practice mindfulness?');
+      console.log(response.text);
+      ```
+      ```python
+      import bolechen
+      client = bolechen.Client(api_key='YOUR_API_KEY')
+      response = client.counsel('How to practice mindfulness?')
+      print(response.text)
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## Troubleshooting Common Issues
+
+Resolve issues step by step.
+
+<Steps>
+  <Step title="Check Connection" icon="wifi">
+    Ensure stable internet. Test at `https://bolechen.com/status`.
+  </Step>
+  <Step title="Clear Cache" icon="trash-2">
+    
+    ```bash
+    # Browser: Ctrl+Shift+R (Windows) or Cmd+Shift+R (Mac)
+    ```
+    
+    Or use incognito mode.
+  </Step>
+  <Step title="Update App" icon="refresh-cw">
+    Check for updates in your app store.
+  </Step>
+  <Step title="Contact Support" icon="mail">
+    Submit a ticket with details: device, OS, error message.
+  </Step>
+</Steps>
+
+<Callout kind="danger">
+  Persistent issues? Email `support@bolechen.com` with screenshots.
+</Callout>
+
+<Expandable title="Advanced: API Errors">
+
+Common codes:
+
+| Code | Meaning | Solution |
+|------|---------|----------|
+| 401  | Unauthorized | Verify `YOUR_API_KEY` |
+| 429  | Rate Limit | Wait 60s or upgrade plan |
+| 500  | Server Error | Retry later |
+
+</Expandable>

@@ -1,0 +1,131 @@
+---
+title: Changelog
+description: Track updates, new features, and improvements to Bole Chen over time.
+---
+
+## Changelog
+
+Bole Chen evolves rapidly to bring you deeper insights from ancient Buddhist scriptures through modern AI. Review release notes below to see enhancements in scripture translations, immersive reading experiences, and AI counseling. You stay informed on new features, performance boosts, and fixes that refine your path to mindfulness.
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "bugfix"]}>
+
+## New Features
+
+- Introduce AI-powered meditation guides that adapt to your mood using voice analysis from scripture recitations.
+- Add immersive Zen reading mode with ambient sounds and dynamic text animations inspired by traditional sutra scrolls.
+
+## Improvements
+
+- Enhance AI counseling responses with contextual memory from your reading history, providing more personalized wisdom from texts like the Heart Sutra.
+- Optimize mobile performance for smoother scripture navigation on low-end devices.
+
+## Bug Fixes
+
+- Resolve search issues in multilingual translations where Pali terms returned incomplete results.
+- Fix audio playback glitches during long recitation sessions.
+
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "improvement"]}>
+
+## New Features
+
+- Launch community sharing for highlighted sutra passages with AI-generated modern interpretations.
+- Integrate daily mindfulness prompts drawn from Diamond Sutra excerpts.
+
+## Improvements
+
+- Refine translation accuracy for classical Chinese texts using advanced neural models trained on verified sources.
+- Upgrade UI with serene gradient themes matching Bole Chen's brand color `#cb8b3d`.
+
+## Bug Fixes
+
+- Correct synchronization errors between web and app versions for saved counseling sessions.
+- Patch minor UI overlaps on landscape tablet views.
+
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["feature", "breaking"]}>
+
+## Initial Release
+
+- Core platform launch with AI translations of 50+ key Buddhist scriptures including Lotus Sutra and Avatamsaka Sutra.
+- Full AI counseling service offering real-time guidance based on user queries.
+- Immersive reading interface with pinyin support and glossary popups.
+
+## Breaking Changes
+
+- Updated API endpoints for scripture access; migrate using new `{scriptureId}` parameter.
+
+</Update>
+
+## Stay Updated
+
+<Callout kind="tip">
+Subscribe to our newsletter or follow the RSS feed at `/rss/changelog.xml` to receive instant notifications on new releases.
+</Callout>
+
+## Upgrade Instructions
+
+Follow these steps to ensure you run the latest version.
+
+<Steps>
+  <Step title="Check Current Version" icon="package">
+    Open your Bole Chen dashboard and view the version in settings.
+
+    ```bash
+    bolechen --version
+    ```
+  </Step>
+  <Step title="Update Client" icon="download">
+    Use your package manager to pull the latest release.
+  </Step>
+  <Step title="Restart Service" icon="refresh-cw">
+    Restart the app to apply changes.
+  </Step>
+</Steps>
+
+<Tabs>
+  <Tab title="npm" icon="package">
+    ```bash
+    npm update @bolechen/client@latest
+    ```
+  </Tab>
+  <Tab title="Docker" icon="docker">
+    ```bash
+    docker pull bolechen/platform:latest
+    docker-compose up -d
+    ```
+  </Tab>
+</Tabs>
+
+## Upcoming Roadmap
+
+Explore what's next for Bole Chen.
+
+<Columns cols={3}>
+  <Card title="VR Scripture Temples" icon="vr" href="/docs/roadmap/vr">
+    Step into virtual temples for 360° sutra exploration.
+  </Card>
+  <Card title="Multi-Language AI Chat" icon="globe" href="/docs/roadmap/chat">
+    Counsel in 10+ languages with cultural adaptations.
+  </Card>
+  <Card title="Wearable Integration" icon="watch" href="/docs/roadmap/wearables">
+    Real-time mindfulness nudges via smartwatches.
+  </Card>
+</Columns>
+
+<Expandable title="Detailed Migration Guide" default-open="false">
+
+If upgrading from v1.0.0, update your config:
+
+```json
+{
+  "apiEndpoint": "https://api.bolechen.com/v2",
+  "translationMode": "enhanced"
+}
+```
+
+Review full migration notes in the expandable sections of each release.
+
+</Expandable>
